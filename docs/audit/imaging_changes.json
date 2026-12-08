@@ -1,0 +1,436 @@
+{
+  "files": [
+    {
+      "output": "3D/1_image_preprocess/01_split_ims.ipynb",
+      "sources": [
+        [
+          "3D/Image-preprocess-extraction-gene-decoding/01_split_ims.ipynb",
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "inputs": "raw_image/*.ims in two rounds",
+      "outputs": "split_tif/cyc_*/*Stage*.tif",
+      "changes": [
+        "Acquisition filename glob and total-stage regex generalized; channel order retained."
+      ],
+      "code_cells": 3,
+      "output_sha256": "96bf62672cfefb954b1fdb9292bca770a155d3bd8e7ce1af12ea7e9f9d3c9e41",
+      "source_sha256": {
+        "3D/Image-preprocess-extraction-gene-decoding/01_split_ims.ipynb": "c2a67d360ede0fe8cb3b0e8a6a11d311a9fa66b1731d20b587f51b4c87602b4b"
+      },
+      "final_output_sha256": "96bf62672cfefb954b1fdb9292bca770a155d3bd8e7ce1af12ea7e9f9d3c9e41"
+    },
+    {
+      "output": "3D/1_image_preprocess/02_shading_correction.ipynb",
+      "sources": [
+        [
+          "3D/Image-preprocess-extraction-gene-decoding/02_shading_correction.ipynb",
+          [
+            1,
+            3
+          ]
+        ]
+      ],
+      "inputs": "preceding preprocessing-stage images",
+      "outputs": "corrected/resampled/registered channel TIFFs",
+      "changes": [],
+      "code_cells": 2,
+      "output_sha256": "d5abcb19760f8d01724a4b0e71ed0b0712b9f245286d64b2746a1be17877b9c5",
+      "source_sha256": {
+        "3D/Image-preprocess-extraction-gene-decoding/02_shading_correction.ipynb": "612a039225a05cee2facf0fcc51b9ea28e77f9feb285ce66c57503aa07c501f8"
+      },
+      "final_output_sha256": "d5abcb19760f8d01724a4b0e71ed0b0712b9f245286d64b2746a1be17877b9c5"
+    },
+    {
+      "output": "3D/1_image_preprocess/03_resample_xyz.ipynb",
+      "sources": [
+        [
+          "3D/Image-preprocess-extraction-gene-decoding/03_resample_xyz.ipynb",
+          [
+            1,
+            3,
+            4
+          ]
+        ]
+      ],
+      "inputs": "Background_corrected nine-channel Stage_N.tif volumes",
+      "outputs": "Z_corrected round-2 tiles; Resampled nine-channel tiles",
+      "changes": [
+        "Retain source Z expansion=3/first-three-plane crop and source XY target dimensions. Route round-2 Z outputs into XY processing using separate directories, rather than overwrite the same _resize location from uncorrected input. Cy5 is copied without XY resampling."
+      ],
+      "code_cells": 3,
+      "output_sha256": "5c45ac3928b179f90031b68f21670e2120595bf54d3ddbba93a32cb824d84dca",
+      "source_sha256": {
+        "3D/Image-preprocess-extraction-gene-decoding/03_resample_xyz.ipynb": "087db7616a9396eb2826bb01f931a69532802f40f5a5879b086bd60f81a1c11a"
+      },
+      "final_output_sha256": "5c45ac3928b179f90031b68f21670e2120595bf54d3ddbba93a32cb824d84dca"
+    },
+    {
+      "output": "3D/1_image_preprocess/04_register_two_levels.ipynb",
+      "sources": [
+        [
+          "3D/Image-preprocess-extraction-gene-decoding/04_register_two_levels.ipynb",
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "inputs": "Resampled nine-channel tiles",
+      "outputs": "Resampled/<moving_channel>_registered/Stage_N.tif and displacement metadata",
+      "changes": [
+        "Connect the resampled inputs; enable all seven moving channels required by Fiji downstream instead of the old two-channel subset. Discover reference Stage filenames. Numerical registration functions unchanged."
+      ],
+      "code_cells": 2,
+      "output_sha256": "9b3b367135d075f45b4cf501535ec6cc76d034ad025009eaf1b40bf029ccc11a",
+      "source_sha256": {
+        "3D/Image-preprocess-extraction-gene-decoding/04_register_two_levels.ipynb": "60cd6280293866ef1595d8f779c099b8277c4d479a9bf1a56446c98a6216ad95"
+      },
+      "final_output_sha256": "9b3b367135d075f45b4cf501535ec6cc76d034ad025009eaf1b40bf029ccc11a"
+    },
+    {
+      "output": "3D/1_image_preprocess/05_prepare_fiji_inputs.ipynb",
+      "sources": [
+        [
+          "3D/Image-preprocess-extraction-gene-decoding/05_prepare_stitching_tiles.ipynb",
+          [
+            2
+          ]
+        ]
+      ],
+      "inputs": "Resampled seven registered-channel folders plus round-2 Cy5 and DAPI",
+      "outputs": "stitching_input/<channel>/Tile_NN.tif; Fiji must produce stitched/<channel>_stitched.tif",
+      "changes": [
+        "Remove sample-specific 40/43/44-tile blank-insertion branches; retain one filename preparation interface. Fiji tile positions remain external metadata."
+      ],
+      "code_cells": 2,
+      "output_sha256": "118e7052e52ff9c81f98f0a454bb20e9d249bcd3cb4369c7254bffb51b02a52f",
+      "source_sha256": {
+        "3D/Image-preprocess-extraction-gene-decoding/05_prepare_stitching_tiles.ipynb": "1a34a54bfc335eb2d414b635350565de43215a3bd7caa18f7ac9732405a9385f"
+      },
+      "final_output_sha256": "118e7052e52ff9c81f98f0a454bb20e9d249bcd3cb4369c7254bffb51b02a52f"
+    },
+    {
+      "output": "3D/1_image_preprocess/06_register_bspline.ipynb",
+      "sources": [
+        [
+          "3D/Image-preprocess-extraction-gene-decoding/06_bspline_registration.ipynb",
+          [
+            3,
+            7,
+            8
+          ]
+        ],
+        [
+          "3D/Segmentation/01_prepare_cytoplasm_tiles.ipynb",
+          [
+            4
+          ]
+        ]
+      ],
+      "inputs": "Fiji stitched nine-channel volumes on one grid",
+      "outputs": "B-spline/aligned_tiles, transforms, registered_stitched/*.tif",
+      "changes": [
+        "Select full-tile branch, start at 0; remove cropped/restoration/resume alternatives.",
+        "Unify producer/consumer transform path; missing or invalid transforms now fail instead of silently copying images.",
+        "Move existing channel reconstruction from segmentation into preprocessing; retain original overlap overwrite strategy."
+      ],
+      "code_cells": 5,
+      "output_sha256": "e35d17fc0d565ba6074939c5f67f14a8ec67d64388170330b25d282c771a3acc",
+      "source_sha256": {
+        "3D/Image-preprocess-extraction-gene-decoding/06_bspline_registration.ipynb": "f0345602890c10722ba2a5daa5d4f87412cf1650d86ae35a0504c7853a7ca865",
+        "3D/Segmentation/01_prepare_cytoplasm_tiles.ipynb": "e21e17dad5983c57ca042fdf3992fe99ebd89c77c5912317d7b8e2b9046f3333"
+      },
+      "final_output_sha256": "e35d17fc0d565ba6074939c5f67f14a8ec67d64388170330b25d282c771a3acc"
+    },
+    {
+      "output": "3D/2_signal_extraction_and_decoding/01_extract_spots.ipynb",
+      "sources": [
+        [
+          "3D/Image-preprocess-extraction-gene-decoding/07_extract_spots.ipynb",
+          [
+            2
+          ]
+        ]
+      ],
+      "inputs": "B-spline/aligned_tiles/cyc_*_tiles/tile_NNNN.tif",
+      "outputs": "B-spline/aligned_tiles/NNNN_integrated_matched.csv",
+      "changes": [
+        "Remove cached-CSV rematching and resume-only duplicate implementations."
+      ],
+      "code_cells": 2,
+      "output_sha256": "0c0fb035e6c4bfbe371902c6bea12e891d8abaacce61774ff3d711afac1c3e29",
+      "source_sha256": {
+        "3D/Image-preprocess-extraction-gene-decoding/07_extract_spots.ipynb": "3807b49963cf757bf52298c33ff8422f40aed2af833287cc08830fe8277cf1ca"
+      },
+      "final_output_sha256": "0c0fb035e6c4bfbe371902c6bea12e891d8abaacce61774ff3d711afac1c3e29"
+    },
+    {
+      "output": "3D/2_signal_extraction_and_decoding/02_decode_vismore.ipynb",
+      "sources": [
+        [
+          "3D/Image-preprocess-extraction-gene-decoding/08_decode_genes.ipynb",
+          [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15
+          ]
+        ]
+      ],
+      "inputs": "Per-tile intensity CSVs, cut_info.csv, barcode_table_255.csv and barcode_table.csv under the configured raw-data root",
+      "outputs": "decoding/mapped_genes_vismore.csv",
+      "changes": [
+        "Remove other-gene-neighbor exclusion branch: it did not feed the original final export.",
+        "Discover tile IDs from cut_info.csv instead of truncating at 240.",
+        "Retain strict agreement and ratio > 1.02 acceptance rule.",
+        "Add omitted csv/matplotlib imports and an explicit biological-panel input. Missing tile CSVs and no remaining candidate reads raise explicit errors instead of reading stale cache."
+      ],
+      "code_cells": 15,
+      "output_sha256": "279d12d26cb2cc250944445333e56996a2bd5a3813426956b17b8cdd658ebe7c",
+      "source_sha256": {
+        "3D/Image-preprocess-extraction-gene-decoding/08_decode_genes.ipynb": "8ee677fd7d9102a0181d1243a7843b45fb1a3ec6ced50d1fb12468379f84e121"
+      },
+      "final_output_sha256": "279d12d26cb2cc250944445333e56996a2bd5a3813426956b17b8cdd658ebe7c"
+    },
+    {
+      "output": "3D/2_signal_extraction_and_decoding/03_filter_decoded_spots.ipynb",
+      "sources": [
+        [
+          "3D/Image-preprocess-extraction-gene-decoding/09_dbscan_sample_masks.ipynb",
+          [
+            3
+          ]
+        ]
+      ],
+      "inputs": "decoding/mapped_genes_vismore.csv",
+      "outputs": "decoding/mapped_genes_trusted_only.csv and mapped_genes_with_trust_labels.csv",
+      "changes": [
+        "Remove all sample-specific masks, overexposure analysis, density volumes and alternative trust filters.",
+        "The retained first source branch uses its original gene exclusions and DBSCAN parameters; author must confirm these calibrations.",
+        "Handle an empty DBSCAN subset without fitting zero rows or dividing by zero. Correct top-three naming to match unchanged head(3) behavior."
+      ],
+      "code_cells": 2,
+      "output_sha256": "e8ec31ac5734a5858b889151a3ac78dbe12b62023071b0d410a38da5890ad4d9",
+      "source_sha256": {
+        "3D/Image-preprocess-extraction-gene-decoding/09_dbscan_sample_masks.ipynb": "43ea3577e5cac34079e427c2bc3a23e88a1d78cf8cbb9ab5752214501c8ce940"
+      },
+      "final_output_sha256": "e8ec31ac5734a5858b889151a3ac78dbe12b62023071b0d410a38da5890ad4d9"
+    },
+    {
+      "output": "3D/3_segmentation/01_prepare_cellpose_tiles.ipynb",
+      "sources": [
+        [
+          "3D/Segmentation/01_prepare_cytoplasm_tiles.ipynb",
+          [
+            2,
+            5,
+            7
+          ]
+        ]
+      ],
+      "inputs": "registered_stitched nine-channel TIFFs",
+      "outputs": "registered_stitched/dual_channel_3d_tiles (CZYX, XY/2) and cyc_2_DAPI_stitched_tiles/cyc_2_DAPI_stitched_cut_info.csv",
+      "changes": [
+        "Remove channel-reconstruction stage (moved to preprocessing), separate full-resolution pairing, and vessel tiling.",
+        "Keep XY-downsampled dual-channel preparation once; use the matching no-extra-downsampling Cellpose batch.",
+        "Fix stale No22 DAPI directory and undefined DATA_PATHS from the previous draft. Check all channel shapes and require all inputs. Add minimum-one-tile padding for small fields; normal-field tile geometry unchanged."
+      ],
+      "code_cells": 4,
+      "output_sha256": "78f19927a0eac356b0fea2c05cce2f9da123f3b647c264f6cf32362917449467",
+      "source_sha256": {
+        "3D/Segmentation/01_prepare_cytoplasm_tiles.ipynb": "e21e17dad5983c57ca042fdf3992fe99ebd89c77c5912317d7b8e2b9046f3333"
+      },
+      "final_output_sha256": "78f19927a0eac356b0fea2c05cce2f9da123f3b647c264f6cf32362917449467"
+    },
+    {
+      "output": "3D/3_segmentation/02_segment_cells.ipynb",
+      "sources": [
+        [
+          "3D/Segmentation/02_cellpose_3d.ipynb",
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "inputs": "dual_channel_3d_tiles and original-grid cut_info",
+      "outputs": "registered_stitched/full_stitched_3d.tif plus tile masks",
+      "changes": [
+        "Keep one batch algorithm (No9/16 path), remove sample presets and No3/single-tile branches; no double XY downsampling.",
+        "Correct the cut_info subdirectory. Remove the duplicate centroid/physical-volume export; stage 5 owns centroid and voxel-count output. Add explicit Cellpose-major-3 guard to avoid silent legacy-model substitution by Cellpose 4."
+      ],
+      "code_cells": 3,
+      "output_sha256": "922de5a0dd19401153e1e6a3fd77dedd4f693010b17ec9a14d248d0c52cee067",
+      "source_sha256": {
+        "3D/Segmentation/02_cellpose_3d.ipynb": "c3001acb7990c6a159921b0f60c0ff61124c3e4ce3271b042cffb064ce492fe3"
+      },
+      "final_output_sha256": "922de5a0dd19401153e1e6a3fd77dedd4f693010b17ec9a14d248d0c52cee067"
+    },
+    {
+      "output": "3D/4_vessel_extraction/01_extract_vessels_batch.ipynb",
+      "sources": [
+        [
+          "3D/Vessel_extraction/CHANGTIANYI-Vessel_extraction_260510_BATCH_19.ipynb",
+          [
+            2,
+            4,
+            5,
+            6
+          ]
+        ],
+        [
+          "3D/Segmentation/01_prepare_cytoplasm_tiles.ipynb",
+          [
+            8
+          ]
+        ]
+      ],
+      "inputs": "registered_stitched/cyc_2_DAPI_stitched.tif",
+      "outputs": "vessel/merge_all/merged_all_labeled_clean.gml, nodes/edges CSVs and cleaned vessel masks",
+      "changes": [
+        "Retain No19 numerical parameter set only; remove ten other batch notebooks.",
+        "Remove single-tile alternative, intensity-only reconstruction and large-structure-masked intensity reconstruction.",
+        "Use native DAPI tiling; removed the separate preprocessing notebook because its inversion/downsampling duplicates the batch stage."
+      ],
+      "code_cells": 6,
+      "output_sha256": "ecec6614bf9921d1a13932c7639d981f9c283eefb19e11fcb63ca449b27d54a5",
+      "source_sha256": {
+        "3D/Vessel_extraction/CHANGTIANYI-Vessel_extraction_260510_BATCH_19.ipynb": "e7113e9f2169cc0f7824038ff0ed7470149de047d89df4f083d226592bceafac",
+        "3D/Segmentation/01_prepare_cytoplasm_tiles.ipynb": "e21e17dad5983c57ca042fdf3992fe99ebd89c77c5912317d7b8e2b9046f3333"
+      },
+      "final_output_sha256": "ecec6614bf9921d1a13932c7639d981f9c283eefb19e11fcb63ca449b27d54a5"
+    },
+    {
+      "output": "3D/5_rna_assignment/01_assign_rna.ipynb",
+      "sources": [
+        [
+          "3D/RNA_assignment/01_assign_rna_and_coordinates.ipynb",
+          [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        ]
+      ],
+      "inputs": "trusted decoded spot coordinates and integer 3D cell mask",
+      "outputs": "assignment/rna_with_cell.csv, expression_matrix_cellpose.csv, cell_centroids.csv, expression_matrix_with_coords.csv",
+      "changes": [
+        "Remove RNA-volume scatter/regression and downstream visualization; retain only assignment/counts/centroid outputs.",
+        "Guard empty counts in reporting; no change to coordinate scale or assignment rule.",
+        "Use boolean dtype for empty assignment masks so empty input retains its columns. Normal assignments unchanged."
+      ],
+      "code_cells": 8,
+      "output_sha256": "a03954b9e689604bd9fc58e2c66e16b78455f1d187e6ae66fee261159272cd7e",
+      "source_sha256": {
+        "3D/RNA_assignment/01_assign_rna_and_coordinates.ipynb": "94f1c38251ad3a640589ae85b8deb6321f959b3ec0338cfd4d6c52243fc11b8c"
+      },
+      "final_output_sha256": "a03954b9e689604bd9fc58e2c66e16b78455f1d187e6ae66fee261159272cd7e"
+    }
+  ],
+  "removed_files": [
+    {
+      "source": "3D/Image-preprocess-extraction-gene-decoding/04b_register_global_only.ipynb",
+      "reason": "Alternative or sample-specific branch outside the selected main workflow."
+    },
+    {
+      "source": "3D/Vessel_extraction/CHANGTIANYI-Vessel_extraction_260510_BATCH_No-6.ipynb",
+      "reason": "Alternative or sample-specific branch outside the selected main workflow."
+    },
+    {
+      "source": "3D/Vessel_extraction/CHANGTIANYI-Vessel_extraction_260510_BATCH_neo-12.ipynb",
+      "reason": "Alternative or sample-specific branch outside the selected main workflow."
+    },
+    {
+      "source": "3D/Vessel_extraction/01_prepare_vessel_tiles.ipynb",
+      "reason": "Alternative or sample-specific branch outside the selected main workflow."
+    },
+    {
+      "source": "3D/Vessel_extraction/CHANGTIANYI-Vessel_extraction_260510_BATCH_15.ipynb",
+      "reason": "Alternative or sample-specific branch outside the selected main workflow."
+    },
+    {
+      "source": "3D/Vessel_extraction/CHANGTIANYI-Vessel_extraction_260510_BATCH_17.ipynb",
+      "reason": "Alternative or sample-specific branch outside the selected main workflow."
+    },
+    {
+      "source": "3D/Vessel_extraction/CHANGTIANYI-Vessel_extraction_260510_BATCH_No-7.ipynb",
+      "reason": "Alternative or sample-specific branch outside the selected main workflow."
+    },
+    {
+      "source": "3D/Vessel_extraction/CHANGTIANYI-Vessel_extraction_260510_BATCH_No-3.ipynb",
+      "reason": "Alternative or sample-specific branch outside the selected main workflow."
+    },
+    {
+      "source": "3D/Vessel_extraction/CHANGTIANYI-Vessel_extraction_260510_BATCH_9.ipynb",
+      "reason": "Alternative or sample-specific branch outside the selected main workflow."
+    },
+    {
+      "source": "3D/Vessel_extraction/CHANGTIANYI-Vessel_extraction_260730_BATCH_22.ipynb",
+      "reason": "Alternative or sample-specific branch outside the selected main workflow."
+    },
+    {
+      "source": "3D/Vessel_extraction/CHANGTIANYI-Vessel_extraction_260730_BATCH_21.ipynb",
+      "reason": "Alternative or sample-specific branch outside the selected main workflow."
+    },
+    {
+      "source": "3D/Vessel_extraction/CHANGTIANYI-Vessel_extraction_260510_BATCH_No-8.ipynb",
+      "reason": "Alternative or sample-specific branch outside the selected main workflow."
+    }
+  ],
+  "changes": [
+    "Split the previous combined imaging/decoding directory into numbered stages 1 and 2; stages 3–5 contain segmentation, one No19 vessel batch and RNA assignment.",
+    "Unify dataset working products under results/3D/<SLICE_ID>, default slice_19. This identifier does not imply all image-processing calibrations came from the No19 vessel sample.",
+    "Retain only the selected complete main branch; remove global-only registration, resume/cropped/restoration alternatives, single-tile segmentation examples, alternate vessel batches, density/overexposure rendering and assignment regression.",
+    "Connect producer and consumer directories and required channels; record the Z/XY correction handoff and seven-channel registration expansion as important workflow changes.",
+    "Keep stage 3 responsible for masks and stage 5 responsible for counts and spatial metadata; no incorrect duplicate isotropic physical-volume export is retained.",
+    "Standardize VISMORE names and slice terminology. No data or examples are included."
+  ],
+  "issues": [
+    "Z correction retains source expansion=3 and removes the first three resampled planes. This is an acquisition-specific source choice and differs from a method description using another expansion/crop convention; confirm calibration.",
+    "Connecting Z correction to XY and running all seven moving channels changes the previously disconnected/selective execution path. It is necessary for the declared main output but must be checked on representative real data.",
+    "Fiji tile positions/configuration and stitched-volume export remain external inputs; no acquisition layout is guessed.",
+    "Historical Cellpose model weights need confirmation. Cyto3 source calls are protected by a major-version-3 guard, because local Cellpose 4 ignores model_type.",
+    "Cellpose diameter, anisotropy=1 and segmentation parameters remain source settings despite explicit physical voxel spacing; validate for intended acquisition.",
+    "The recovered duplicate-removal helper is not proven equivalent to the missing historical module; radius 2 uses supplied coordinate units without anisotropic scaling.",
+    "DBSCAN label merging on z/y/x can multiply duplicate-coordinate rows; original filtering semantics retained and documented.",
+    "Vessel nodes/radii are in the slice-local XY/4 graph grid, while assignment centroids use physical micrometers. They require calibration and shared spatial transforms for downstream distances.",
+    "No complete biological pipeline execution, GPU inference, fitted registration accuracy or final-data reproduction was performed."
+  ],
+  "selected_vessel_batch": "No19 (source numerical parameter set)",
+  "validation": {
+    "notebooks": 13,
+    "code_cells": 57,
+    "syntax": "Every code cell AST-parsed on Python 3.11; outputs/execution counts empty.",
+    "top_level_flow": "Root symtable screening reports no undefined top-level names in these five stages.",
+    "targeted_smoke_checks": {
+      "status": "passed",
+      "checks": [
+        "Nine-channel tiling, identity-transform propagation and cropped reconstruction preserve every uint16 voxel.",
+        "Nine-channel crop metadata and paired CZYX tiles connect to the Cellpose mask stitcher; downsample occurs once (8→4 XY).",
+        "Retained Z and XY resampling functions preserve output shape/dtype in targeted checks.",
+        "DBSCAN trust stage handles zero input rows and an all-excluded-gene subset without losing output rows/schema."
+      ]
+    },
+    "source_numerics": "Existing numerical resampling/registration/model/graph settings retained; channel execution scope, path handoffs and explicitly listed robustness fixes changed.",
+    "scope": "No scientific-data run or GPU/model inference."
+  },
+  "source_index_convention": "sources entries use zero-based full-notebook cell indices in the previous-version notebooks; major reorganizations are described separately."
+}

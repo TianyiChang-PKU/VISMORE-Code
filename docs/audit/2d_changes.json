@@ -1,0 +1,529 @@
+{
+  "files": [
+    {
+      "source": "2D/1_image_preprocess/01_scan_focal_stacks.py",
+      "output": "2D/1_image_preprocess/01_scan_focal_stacks.py",
+      "source_sha256": "9211a789765ffe3d185ffb73736b6c7df757f5222632484d7c14dc3a7c43b6c3",
+      "changes": "VISMORE names and common section working directory; preprocessing removes self-copy and post-run deletion of intermediate directories.",
+      "output_sha256": "252e0e8d65241546b53b7a006852d401ce64d689dd826327589a9490410f8c02",
+      "final_output_sha256": "252e0e8d65241546b53b7a006852d401ce64d689dd826327589a9490410f8c02"
+    },
+    {
+      "source": "2D/1_image_preprocess/02_process_after_stacking.py",
+      "output": "2D/1_image_preprocess/02_process_after_stacking.py",
+      "source_sha256": "bc306b9d13fdd9fcd892fc57ca1dc7f9cf13863497c9e7737248eac3ca48bd11",
+      "changes": "VISMORE names and common section working directory; preprocessing removes self-copy and post-run deletion of intermediate directories.",
+      "output_sha256": "f0410205d6e8dbfeb7b296bcd03d3c1353bcd157f77fc60c54ac7f8e3a3cdb85",
+      "final_output_sha256": "f0410205d6e8dbfeb7b296bcd03d3c1353bcd157f77fc60c54ac7f8e3a3cdb85"
+    },
+    {
+      "source": "2D/support/remove_dupilcate_PRISM_reads.py",
+      "output": "2D/support/remove_duplicate_vismore_reads.py",
+      "source_sha256": "ecea6f2a79f872dc8385c86ce82d868ca44dde42fb35d1f4f31bd63dfa38fcaf",
+      "changes": "Keep required support module; rename legacy project references to VISMORE and retain repository-relative support paths. Scientific function bodies retained.",
+      "output_sha256": "0b9bdfb016731812dd78a5ca44cfd82d0298c31f873903ff6476cf62be69781e",
+      "final_output_sha256": "0b9bdfb016731812dd78a5ca44cfd82d0298c31f873903ff6476cf62be69781e"
+    },
+    {
+      "source": "2D/2_signal_extraction_and_decoding/01_extract_signals.py",
+      "output": "2D/2_signal_extraction_and_decoding/01_extract_signals.py",
+      "source_sha256": "387990182d86460e40a6036b1998254f9a3bb947872c26d0aad5953ead9a4aa0",
+      "changes": "Expose round/channel file mapping, use common section output directory, rename legacy project references, read actual image shape, and remove dead analysis fragments.",
+      "output_sha256": "2e40c9a248802a3d34eb403e29d86649dc13bc3ec194693d4bda949d72b74938",
+      "final_output_sha256": "2e40c9a248802a3d34eb403e29d86649dc13bc3ec194693d4bda949d72b74938"
+    },
+    {
+      "source": "2D/3_segmentation/nuclei/segment_nuclei.py",
+      "output": "2D/3_segmentation/nuclei/segment_nuclei.py",
+      "source_sha256": "bbf663e59d122f3c22b3ce98959d2ab0d35a4933fac663d9837f7a9b13789d9d",
+      "changes": "Use common section output directory and VISMORE naming; remove diagnostic image dumps, retaining nuclear centroid extraction and the prior uint16 fix.",
+      "output_sha256": "e10a8ee765da99cde39d8b40f12223c2800a475cf20d4203b2afb19ea9c09b60",
+      "final_output_sha256": "e10a8ee765da99cde39d8b40f12223c2800a475cf20d4203b2afb19ea9c09b60"
+    },
+    {
+      "source": "2D/support/lib/os_snippets.py",
+      "output": "2D/support/lib/os_snippets.py",
+      "source_sha256": "1a87be42f82eacbdb0c7219ac2e52bfece972f376a74f306d7de477d26908b56",
+      "changes": "Keep required support module; rename legacy project references to VISMORE and retain repository-relative support paths. Scientific function bodies retained.",
+      "output_sha256": "1a87be42f82eacbdb0c7219ac2e52bfece972f376a74f306d7de477d26908b56",
+      "final_output_sha256": "1a87be42f82eacbdb0c7219ac2e52bfece972f376a74f306d7de477d26908b56"
+    },
+    {
+      "source": "2D/support/lib/cidre.py",
+      "output": "2D/support/lib/cidre.py",
+      "source_sha256": "389418b26868b54f78e630ac4ccdb431367d507abbb39554dfa93f200932431e",
+      "changes": "Keep required support module; rename legacy project references to VISMORE and retain repository-relative support paths. Scientific function bodies retained.",
+      "output_sha256": "389418b26868b54f78e630ac4ccdb431367d507abbb39554dfa93f200932431e",
+      "final_output_sha256": "389418b26868b54f78e630ac4ccdb431367d507abbb39554dfa93f200932431e"
+    },
+    {
+      "source": "2D/support/lib/register.py",
+      "output": "2D/support/lib/register.py",
+      "source_sha256": "1a26680a50f54e34599abfce29cb93e4c8713f3ca39a5ea1ec8a10e72023ea6c",
+      "changes": "Keep required support module; rename legacy project references to VISMORE and retain repository-relative support paths. Scientific function bodies retained.",
+      "output_sha256": "1a26680a50f54e34599abfce29cb93e4c8713f3ca39a5ea1ec8a10e72023ea6c",
+      "final_output_sha256": "1a26680a50f54e34599abfce29cb93e4c8713f3ca39a5ea1ec8a10e72023ea6c"
+    },
+    {
+      "source": "2D/support/lib/__init__.py",
+      "output": "2D/support/lib/__init__.py",
+      "source_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "changes": "Keep required support module; rename legacy project references to VISMORE and retain repository-relative support paths. Scientific function bodies retained.",
+      "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "final_output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "source": "2D/support/lib/stitch.py",
+      "output": "2D/support/lib/stitch.py",
+      "source_sha256": "e5e7aaeb869e94a1f3e988b3e8f2bbf32c53e79419238afd2537a8bfe6afea7d",
+      "changes": "Keep required support module; rename legacy project references to VISMORE and retain repository-relative support paths. Scientific function bodies retained.",
+      "output_sha256": "e5e7aaeb869e94a1f3e988b3e8f2bbf32c53e79419238afd2537a8bfe6afea7d",
+      "final_output_sha256": "e5e7aaeb869e94a1f3e988b3e8f2bbf32c53e79419238afd2537a8bfe6afea7d"
+    },
+    {
+      "source": "2D/support/lib/utils/os_utils.py",
+      "output": "2D/support/lib/utils/os_utils.py",
+      "source_sha256": "0530f056816351f614fea48fdb7d22ccd074933c5eb3559b28d731bb0e83b173",
+      "changes": "Keep required support module; rename legacy project references to VISMORE and retain repository-relative support paths. Scientific function bodies retained.",
+      "output_sha256": "0530f056816351f614fea48fdb7d22ccd074933c5eb3559b28d731bb0e83b173",
+      "final_output_sha256": "0530f056816351f614fea48fdb7d22ccd074933c5eb3559b28d731bb0e83b173"
+    },
+    {
+      "source": "2D/support/lib/utils/__init__.py",
+      "output": "2D/support/lib/utils/__init__.py",
+      "source_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "changes": "Keep required support module; rename legacy project references to VISMORE and retain repository-relative support paths. Scientific function bodies retained.",
+      "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "final_output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "source": "2D/support/lib/utils/io_utils.py",
+      "output": "2D/support/lib/utils/io_utils.py",
+      "source_sha256": "13a084483279ab5c67a75747707e4663602a74a9b85860d7eed30dd6d8522436",
+      "changes": "Keep required support module; rename legacy project references to VISMORE and retain repository-relative support paths. Scientific function bodies retained.",
+      "output_sha256": "13a084483279ab5c67a75747707e4663602a74a9b85860d7eed30dd6d8522436",
+      "final_output_sha256": "13a084483279ab5c67a75747707e4663602a74a9b85860d7eed30dd6d8522436"
+    },
+    {
+      "source": "2D/2_signal_extraction_and_decoding/02_decode_genes.ipynb",
+      "output": "2D/2_signal_extraction_and_decoding/02_decode_genes.ipynb",
+      "source_sha256": "0bbad06e9aab24c669fa9e80503d82bb4382230ac8a44a450758200149442ac5",
+      "retained_source_cells_0based": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "new_code_cell_count": 21,
+      "removed_source_cells_0based": [
+        2,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "removal_reason": "Remove alternative workflows, parameter sweeps, specialized figure generation, and diagnostic-only branches outside this stage contract.",
+      "extra_source": [],
+      "contract": "Input: eight-channel intensity table and barcode/threshold tables. Output: mapped_genes_vismore.csv, mapped_genes_with_trust_labels.csv and mapped_genes_trusted_only.csv in readout/. The original weighted-Hamming rescue and DBSCAN settings are retained; diagnostic tuning and alternative exports are removed.",
+      "output_sha256": "f298095ef29d26d701cee43302ba5243c42a1b41011796672c206f596ec67b11",
+      "final_output_sha256": "f298095ef29d26d701cee43302ba5243c42a1b41011796672c206f596ec67b11"
+    },
+    {
+      "source": "2D/3_segmentation/cytoplasm/segment_cellpose.ipynb",
+      "output": "2D/3_segmentation/cytoplasm/01_prepare_cytoplasm_tiles.ipynb",
+      "source_sha256": "cf383c93eeb0afd2d631f53c0b5bbe23b48164b70cad9975fb9cae779d528769",
+      "retained_source_cells_0based": [
+        1,
+        2,
+        3
+      ],
+      "new_code_cell_count": 4,
+      "removed_source_cells_0based": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "removal_reason": "Remove alternative workflows, parameter sweeps, specialized figure generation, and diagnostic-only branches outside this stage contract.",
+      "extra_source": [
+        "2D/3_segmentation/cytoplasm/prepare_cytoplasm_tiles.ipynb: overlap/padding rule (800-pixel tiles, 200-pixel overlap), adapted from ZYX to CYX"
+      ],
+      "contract": "Input: eight registered YX signal images and DAPI. Output: filtered cytoplasm, a CYX two-channel image, dual_channel_tiles/ and tile_coordinates.csv under segmented/cytoplasm/. The 2D source merge/filter operations are retained; a CYX adapter connects them to the existing batch segmenter.",
+      "output_sha256": "bdead5d36377bc72b4eb978e3958418d41c25e5c77344a284063e2016d2deac5",
+      "final_output_sha256": "bdead5d36377bc72b4eb978e3958418d41c25e5c77344a284063e2016d2deac5"
+    },
+    {
+      "source": "2D/3_segmentation/cytoplasm/segment_cellpose.ipynb",
+      "output": "2D/3_segmentation/cytoplasm/02_segment_cellpose.ipynb",
+      "source_sha256": "cf383c93eeb0afd2d631f53c0b5bbe23b48164b70cad9975fb9cae779d528769",
+      "retained_source_cells_0based": [
+        1,
+        7
+      ],
+      "new_code_cell_count": 3,
+      "removed_source_cells_0based": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "removal_reason": "Remove alternative workflows, parameter sweeps, specialized figure generation, and diagnostic-only branches outside this stage contract.",
+      "extra_source": [],
+      "contract": "Input: segmented/cytoplasm/dual_channel_tiles/*.tif in CYX order. Output: masks/mask_row*_col*.tif and a batch summary. Masks use local tile labels. Global mask reconstruction is a separate missing boundary; do not concatenate local labels and treat them as global cell IDs.",
+      "output_sha256": "e8cad14d4d1c30c64193f2163a2a2a2b53b9ecc58aac34ba8239eae03e241817",
+      "final_output_sha256": "e8cad14d4d1c30c64193f2163a2a2a2b53b9ecc58aac34ba8239eae03e241817"
+    },
+    {
+      "source": "2D/4_rna_assignment/assign_rna_and_project_cells.ipynb",
+      "output": "2D/4_rna_assignment/assign_rna_to_cells.ipynb",
+      "source_sha256": "bbcafa695f51ad4c3c63cf3a7f44450a3957c1b99743026ab61cb778751c7e12",
+      "retained_source_cells_0based": [
+        1,
+        11,
+        13,
+        14,
+        15,
+        16
+      ],
+      "new_code_cell_count": 7,
+      "removed_source_cells_0based": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "removal_reason": "Remove alternative workflows, parameter sweeps, specialized figure generation, and diagnostic-only branches outside this stage contract.",
+      "extra_source": [],
+      "contract": "Input: trusted RNA coordinates, a global cytoplasm-label image and nuclear centroids. Output: single-nucleus eligibility tables, rna_with_cell.csv and expression_matrix_cellpose.csv in visualization/. The nucleus-count filter is part of assignment QC. No cell-type annotation or spatial projection is performed.",
+      "output_sha256": "c3a3b719d4c92cf3795d895780e4dd4571fa92bb125b02e4c7ea5fe4fbc7daa7",
+      "final_output_sha256": "c3a3b719d4c92cf3795d895780e4dd4571fa92bb125b02e4c7ea5fe4fbc7daa7"
+    },
+    {
+      "source": "2D/5_cell_annotation/annotate_cells.ipynb",
+      "output": "2D/5_cell_annotation/annotate_cells.ipynb",
+      "source_sha256": "a893729b24a37a2f60a8cb3c4b7b3f2fb0cb597dfeb708d771dca956b8d26039",
+      "retained_source_cells_0based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        10,
+        14
+      ],
+      "new_code_cell_count": 11,
+      "removed_source_cells_0based": [
+        6,
+        8,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "removal_reason": "Remove alternative workflows, parameter sweeps, specialized figure generation, and diagnostic-only branches outside this stage contract.",
+      "extra_source": [],
+      "contract": "Input: visualization/expression_matrix_cellpose.csv. Output: cell_typing/cell_annotations_vismore.csv and adata_vismore.h5ad. Applies the original QC, normalization, Leiden parameters and section-specific curated label dictionary. Figure-production branches and alternate filters are removed; review the label map for the target section.",
+      "output_sha256": "12126f1c97ac2c61da960f5647ba6ebe6b79659b85680db2cdf7eeb425d1a1d1",
+      "final_output_sha256": "12126f1c97ac2c61da960f5647ba6ebe6b79659b85680db2cdf7eeb425d1a1d1"
+    }
+  ],
+  "removed_files": [
+    {
+      "source": "2D/3_segmentation/cytoplasm/prepare_cytoplasm_tiles.ipynb",
+      "reason": "Exploratory 3D/figure branches do not belong to the 2D section input/output contract; the old cytoplasm-preparation notebook contributes only the documented overlap rule to the rebuilt CYX preparation stage."
+    },
+    {
+      "source": "2D/2_signal_extraction_and_decoding/exploratory/dbscan_sample_masks_0718.ipynb",
+      "reason": "Exploratory 3D/figure branches do not belong to the 2D section input/output contract; the old cytoplasm-preparation notebook contributes only the documented overlap rule to the rebuilt CYX preparation stage."
+    },
+    {
+      "source": "2D/2_signal_extraction_and_decoding/exploratory/dbscan_density_and_overexposure.ipynb",
+      "reason": "Exploratory 3D/figure branches do not belong to the 2D section input/output contract; the old cytoplasm-preparation notebook contributes only the documented overlap rule to the rebuilt CYX preparation stage."
+    }
+  ],
+  "changes": [
+    "Rename project-facing PRISM/prism_plus tokens and generated mapped-gene files to VISMORE/vismore, updating producers and consumers together.",
+    "Unify all section stages under results/2D/section_01; raw-input root is inputs/2D/raw_images, but no data is bundled.",
+    "Replace 2D-folder 3D/vessel preparation with the existing 2D Gaussian+median RNA merge and DAPI stack; add CYX tile writer using the source 800/200 overlap/padding rule.",
+    "Remove segmentation model demos, parameter sweeps and retry branches; retain one cyto3 batch with diameter=50, cellprob=-1, flow=0 and channels=[0,1].",
+    "RNA assignment retains rounded-coordinate mask lookup and exactly-one-nucleus selection; removes nearest-nucleus alternative and all annotation/projection outputs.",
+    "Annotation retains the actual unfiltered adata used for final labels; removes the adata_tmp small-cluster figure branch that never fed final annotation.",
+    "Replace pandas.DataFrame.append with equivalent pd.concat for pandas 2 compatibility.",
+    "Export an explicit final cell-annotation CSV beside final AnnData; no downstream code requires obsolete figures/cell_leiden_clusters.csv.",
+    "Remove preprocessing self-copy and destructive temporary directory cleanup; keep processing and its outputs.",
+    "Specify bool dtype for the RNA-assignment validity vector so empty RNA inputs retain their table schema; normal nonempty assignments are unchanged.",
+    "Add a Cellpose major-version-3 guard before constructing the 2D cyto3 model; prevent v4 from silently ignoring model_type without changing the requested model or inference settings."
+  ],
+  "issues": [
+    "Global 2D tile-mask reconstruction/ID reconciliation is still missing; assignment requires the established full_stitched_62rows_corrected.tif as external input.",
+    "Preprocessing source computes CIDRE results but resizes focal stacks; original data branch retained for author review.",
+    "Preprocessing source loads tile geometry but uses 28x22; retained.",
+    "Raw cycle/channel filenames still need explicit mapping to the eight before/after_UV signal files; not invented.",
+    "Weighted-Hamming rescue can accept explicit base mismatches; retained.",
+    "Cellpose v4 ignores model_type; historical cyto3 versus cpsam weights need author confirmation.",
+    "Sample-specific Leiden-to-cell-type mapping and scientific thresholds are retained and are not universal defaults.",
+    "Source DBSCAN merges cluster labels on y,x only; colocated different-gene spots can cause join multiplicity. Retained for review rather than silently changing filtering.",
+    "The inherited extraction-block code generates zero-based positions but tests outer boundaries against 1 and x_num/y_num; very small images below the 500-pixel overlap can also give zero tile counts. These source behaviors are retained and require validation before changing spot retention."
+  ],
+  "contracts": [
+    {
+      "code": "2D/1_image_preprocess/01_scan_focal_stacks.py",
+      "inputs": [
+        "inputs/2D/raw_images/<RUN_ID>/cyc_*/ raw TIFF planes",
+        "finish.txt",
+        "external/fstack/fstack_write.m"
+      ],
+      "outputs": [
+        "focal_stacked/cyc_<cycle>_<channel>/FocalStack_<tile>.tif"
+      ],
+      "working_root": "results/2D/<RUN_ID> except explicit raw/external inputs"
+    },
+    {
+      "code": "2D/1_image_preprocess/02_process_after_stacking.py",
+      "inputs": [
+        "focal_stacked/",
+        "TileInfo.mat",
+        "external CIDRE/MIST implementations"
+      ],
+      "outputs": [
+        "background_corrected/",
+        "resized/",
+        "registered/",
+        "stitched/"
+      ],
+      "working_root": "results/2D/<RUN_ID> except explicit raw/external inputs"
+    },
+    {
+      "code": "2D/2_signal_extraction_and_decoding/01_extract_signals.py",
+      "inputs": [
+        "stitched/ eight YX images selected by CHANNEL_FILES"
+      ],
+      "outputs": [
+        "readout/tmp/intensity_all.csv"
+      ],
+      "working_root": "results/2D/<RUN_ID> except explicit raw/external inputs"
+    },
+    {
+      "code": "2D/2_signal_extraction_and_decoding/02_decode_genes.ipynb",
+      "inputs": [
+        "readout/tmp/intensity_all.csv",
+        "readout/barcode_table_255.csv",
+        "readout/barcode_table_threshold_0410.csv",
+        "readout/barcode_table.csv"
+      ],
+      "outputs": [
+        "readout/mapped_genes_vismore.csv",
+        "readout/mapped_genes_with_trust_labels.csv",
+        "readout/mapped_genes_trusted_only.csv"
+      ],
+      "working_root": "results/2D/<RUN_ID> except explicit raw/external inputs"
+    },
+    {
+      "code": "2D/3_segmentation/nuclei/segment_nuclei.py",
+      "inputs": [
+        "stitched/cyc_1_DAPI.tif"
+      ],
+      "outputs": [
+        "segmented/centroids_all.csv (headerless Y,X)"
+      ],
+      "working_root": "results/2D/<RUN_ID> except explicit raw/external inputs"
+    },
+    {
+      "code": "2D/3_segmentation/cytoplasm/01_prepare_cytoplasm_tiles.ipynb",
+      "inputs": [
+        "stitched/ eight YX images selected by SIGNAL_FILES",
+        "DAPI_PATH"
+      ],
+      "outputs": [
+        "segmented/cytoplasm/cytoplasm_filtered.tif",
+        "segmented/cytoplasm/dual_channel_cyto_nuc.tif",
+        "segmented/cytoplasm/dual_channel_tiles/*.tif (CYX)",
+        "segmented/cytoplasm/tile_coordinates.csv"
+      ],
+      "working_root": "results/2D/<RUN_ID> except explicit raw/external inputs"
+    },
+    {
+      "code": "2D/3_segmentation/cytoplasm/02_segment_cellpose.ipynb",
+      "inputs": [
+        "segmented/cytoplasm/dual_channel_tiles/*.tif"
+      ],
+      "outputs": [
+        "segmented/cytoplasm/masks/mask_row*_col*.tif (tile-local labels)",
+        "segmented/cytoplasm/masks/segmentation_summary.txt"
+      ],
+      "working_root": "results/2D/<RUN_ID> except explicit raw/external inputs"
+    },
+    {
+      "code": "2D/4_rna_assignment/assign_rna_to_cells.ipynb",
+      "inputs": [
+        "readout/mapped_genes_trusted_only.csv",
+        "stitched/full_stitched_62rows_corrected.tif (external global mask)",
+        "segmented/centroids_all.csv"
+      ],
+      "outputs": [
+        "visualization/cell_dataframe.csv",
+        "visualization/cells_with_nuclei.csv",
+        "visualization/rna_with_cell.csv",
+        "visualization/expression_matrix_cellpose.csv"
+      ],
+      "working_root": "results/2D/<RUN_ID> except explicit raw/external inputs"
+    },
+    {
+      "code": "2D/5_cell_annotation/annotate_cells.ipynb",
+      "inputs": [
+        "visualization/expression_matrix_cellpose.csv"
+      ],
+      "outputs": [
+        "cell_typing/cell_annotations_vismore.csv",
+        "cell_typing/adata_vismore.h5ad"
+      ],
+      "working_root": "results/2D/<RUN_ID> except explicit raw/external inputs"
+    }
+  ],
+  "verification": {
+    "notebooks": 5,
+    "code_cells": 46,
+    "python_files": 13,
+    "syntax": "Passed using Python 3.11 AST with IPython transformation.",
+    "notebook_state": "No saved outputs/execution counts; English step labels; no Chinese COMMENT tokens.",
+    "naming_and_paths": "No legacy project name in delivered source; no machine-specific absolute paths in notebooks; 2D tissue called section.",
+    "source_integrity": "All recorded previous-version source SHA-256 values unchanged.",
+    "top_level_notebook_flow": "No unresolved top-level names in 2D notebook sequence.",
+    "tiling_adapter_smoke": {
+      "tiling_cases": [
+        {
+          "shape": [
+            2,
+            65,
+            83
+          ],
+          "tiles": 1,
+          "min_coverage": 1,
+          "max_coverage": 1
+        },
+        {
+          "shape": [
+            2,
+            800,
+            800
+          ],
+          "tiles": 1,
+          "min_coverage": 1,
+          "max_coverage": 1
+        },
+        {
+          "shape": [
+            2,
+            1001,
+            1407
+          ],
+          "tiles": 6,
+          "min_coverage": 1,
+          "max_coverage": 4
+        }
+      ],
+      "mock_consumer_tiles": 6,
+      "checks": [
+        "CYX TIFF axes retained by tifffile and skimage",
+        "original dimensions and tile offsets in CSV",
+        "coverage and zero-padding",
+        "overlap reconstructs original exactly",
+        "batch input filenames and output masks",
+        "Cellpose call parameters preserved via stub"
+      ],
+      "real_cellpose_inference": false,
+      "version_guard": "Accepted mocked 3.1.1.1 and rejected mocked 4.0.8 before model construction"
+    },
+    "assignment_smoke": "Parent independently checked single-/multiple-nucleus labels and out-of-bounds RNA; fixed empty-RNA boolean dtype and parent will rerun.",
+    "scientific_execution": "No full pipeline, MATLAB preprocessing, real Cellpose inference or biological clustering executed."
+  }
+}

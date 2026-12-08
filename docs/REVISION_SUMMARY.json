@@ -1,0 +1,13 @@
+{
+  "previous_version_unchanged": true,
+  "previous_files_sha256_checked": 98,
+  "previous_notebooks": 48,
+  "current_notebooks": 27,
+  "previous_code_cells": 835,
+  "current_code_cells": 182,
+  "current_python_files": 14,
+  "previous_code_files_accounted_for": 62,
+  "vessel_batch_notebooks": [
+    "3D/4_vessel_extraction/01_extract_vessels_batch.ipynb"
+  ]
+}

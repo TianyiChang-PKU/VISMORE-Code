@@ -1,0 +1,1132 @@
+{
+  "files": [
+    {
+      "source": "3D/Cell_Annotation/01_cell_typing_step1.ipynb",
+      "source_sha256": "ae981122615741a530ae06096e8f06197f0b92f70ff80e1635713270b565833a",
+      "output": "3D/6_cell_annotation/01_broad_cell_groups.ipynb",
+      "source_cell_indices_0based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        14,
+        15
+      ],
+      "cell_mapping": [
+        {
+          "output_cell_index_0based": 1,
+          "source_cell_indices_0based": [
+            1
+          ],
+          "purpose": "Configure slice inputs and annotation output paths"
+        },
+        {
+          "output_cell_index_0based": 2,
+          "source_cell_indices_0based": [
+            2
+          ],
+          "purpose": "Load and merge slice count matrices"
+        },
+        {
+          "output_cell_index_0based": 3,
+          "source_cell_indices_0based": [
+            3
+          ],
+          "purpose": "Create the cell expression AnnData"
+        },
+        {
+          "output_cell_index_0based": 4,
+          "source_cell_indices_0based": [
+            4
+          ],
+          "purpose": "Define fixed QC and normalization functions"
+        },
+        {
+          "output_cell_index_0based": 5,
+          "source_cell_indices_0based": [
+            5
+          ],
+          "purpose": "Filter cells and retain raw counts"
+        },
+        {
+          "output_cell_index_0based": 6,
+          "source_cell_indices_0based": [
+            6
+          ],
+          "purpose": "Normalize, regress and calculate PCA"
+        },
+        {
+          "output_cell_index_0based": 7,
+          "source_cell_indices_0based": [
+            7
+          ],
+          "purpose": "Calculate the broad UMAP"
+        },
+        {
+          "output_cell_index_0based": 8,
+          "source_cell_indices_0based": [
+            10
+          ],
+          "purpose": "Assign broad HDBSCAN clusters"
+        },
+        {
+          "output_cell_index_0based": 9,
+          "source_cell_indices_0based": [
+            11,
+            14,
+            15,
+            8
+          ],
+          "purpose": "Export broad labels and downstream cell index lists"
+        }
+      ],
+      "removed_cell_indices_0based": [
+        9,
+        12,
+        13,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "removed_reason": "Plotting, diagnostic-only exports, alternate clustering/rendering, or redundant save/reload branches outside the stage input/output contract.",
+      "changes": [
+        "Removed Leiden/BBKNN alternatives and all figure panels.",
+        "Moved the Step1 AnnData save after HDBSCAN and made the four glial index exports explicit, using cluster IDs already declared in the original combine stage.",
+        "Shared slice count paths follow stage 5 output; annotation work products share one directory."
+      ],
+      "inputs": "per-slice count matrices and gene whitelist",
+      "outputs": "Step1 AnnData and six cell-index CSV files",
+      "output_sha256": "7929500dce35ab8f50fd88f7a38df507d2cb17f75e99e5e82fffaf363a3722dd",
+      "output_code_cells": 9,
+      "final_output_sha256": "7929500dce35ab8f50fd88f7a38df507d2cb17f75e99e5e82fffaf363a3722dd"
+    },
+    {
+      "source": "3D/Cell_Annotation/03_cell_typing_step2b.ipynb",
+      "source_sha256": "fa6ca9d7151a21e0177e24d08ea291edd2b49f53f88e11513b5a6dde5296a3fc",
+      "output": "3D/6_cell_annotation/02_refine_general_neurons.ipynb",
+      "source_cell_indices_0based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        17,
+        20,
+        23,
+        25
+      ],
+      "cell_mapping": [
+        {
+          "output_cell_index_0based": 1,
+          "source_cell_indices_0based": [
+            1
+          ],
+          "purpose": "Configure slice inputs and annotation output paths"
+        },
+        {
+          "output_cell_index_0based": 2,
+          "source_cell_indices_0based": [
+            2
+          ],
+          "purpose": "Load and merge count matrices"
+        },
+        {
+          "output_cell_index_0based": 3,
+          "source_cell_indices_0based": [
+            3
+          ],
+          "purpose": "Select cells from the preceding stage"
+        },
+        {
+          "output_cell_index_0based": 4,
+          "source_cell_indices_0based": [
+            4
+          ],
+          "purpose": "Create AnnData"
+        },
+        {
+          "output_cell_index_0based": 5,
+          "source_cell_indices_0based": [
+            5
+          ],
+          "purpose": "Define fixed QC and normalization functions"
+        },
+        {
+          "output_cell_index_0based": 6,
+          "source_cell_indices_0based": [
+            6
+          ],
+          "purpose": "Filter cells and retain raw counts"
+        },
+        {
+          "output_cell_index_0based": 7,
+          "source_cell_indices_0based": [
+            7
+          ],
+          "purpose": "Normalize, regress and calculate PCA"
+        },
+        {
+          "output_cell_index_0based": 8,
+          "source_cell_indices_0based": [
+            8
+          ],
+          "purpose": "Calculate UMAP"
+        },
+        {
+          "output_cell_index_0based": 9,
+          "source_cell_indices_0based": [
+            17
+          ],
+          "purpose": "Assign Leiden clusters"
+        },
+        {
+          "output_cell_index_0based": 10,
+          "source_cell_indices_0based": [
+            23,
+            25
+          ],
+          "purpose": "Export unresolved cells for final refinement"
+        },
+        {
+          "output_cell_index_0based": 11,
+          "source_cell_indices_0based": [
+            20
+          ],
+          "purpose": "Export the refinement result"
+        }
+      ],
+      "removed_cell_indices_0based": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        21,
+        22,
+        24,
+        26
+      ],
+      "removed_reason": "Plotting, diagnostic-only exports, alternate clustering/rendering, or redundant save/reload branches outside the stage input/output contract.",
+      "changes": [
+        "Removed unused HDBSCAN, marker plots, size-filtered diagnostic copies and BBKNN branches; retained the Leiden result consumed by final annotation.",
+        "Output names now exactly match the combination-stage input names."
+      ],
+      "inputs": "slice count matrices, gene whitelist and idx_40.csv",
+      "outputs": "Leiden AnnData and cluster table; idx_Other_from_step2.csv",
+      "output_sha256": "dd92b6c2d1c4e415a239d39d79cae9167b915bb8248832800b2e30cecd962b3f",
+      "output_code_cells": 11,
+      "final_output_sha256": "dd92b6c2d1c4e415a239d39d79cae9167b915bb8248832800b2e30cecd962b3f"
+    },
+    {
+      "source": "3D/Cell_Annotation/04_cell_typing_step3.ipynb",
+      "source_sha256": "09ca3cea69aca21fb07331b20e404976894d5e984e991b6281d93e92b08d0517",
+      "output": "3D/6_cell_annotation/03_refine_remaining_cells.ipynb",
+      "source_cell_indices_0based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        17,
+        20
+      ],
+      "cell_mapping": [
+        {
+          "output_cell_index_0based": 1,
+          "source_cell_indices_0based": [
+            1
+          ],
+          "purpose": "Configure slice inputs and annotation output paths"
+        },
+        {
+          "output_cell_index_0based": 2,
+          "source_cell_indices_0based": [
+            2
+          ],
+          "purpose": "Load and merge count matrices"
+        },
+        {
+          "output_cell_index_0based": 3,
+          "source_cell_indices_0based": [
+            3
+          ],
+          "purpose": "Select cells from the preceding stage"
+        },
+        {
+          "output_cell_index_0based": 4,
+          "source_cell_indices_0based": [
+            4
+          ],
+          "purpose": "Create AnnData"
+        },
+        {
+          "output_cell_index_0based": 5,
+          "source_cell_indices_0based": [
+            5
+          ],
+          "purpose": "Define fixed QC and normalization functions"
+        },
+        {
+          "output_cell_index_0based": 6,
+          "source_cell_indices_0based": [
+            6
+          ],
+          "purpose": "Filter cells and retain raw counts"
+        },
+        {
+          "output_cell_index_0based": 7,
+          "source_cell_indices_0based": [
+            7
+          ],
+          "purpose": "Normalize, regress and calculate PCA"
+        },
+        {
+          "output_cell_index_0based": 8,
+          "source_cell_indices_0based": [
+            8
+          ],
+          "purpose": "Calculate UMAP"
+        },
+        {
+          "output_cell_index_0based": 9,
+          "source_cell_indices_0based": [
+            17
+          ],
+          "purpose": "Assign Leiden clusters"
+        },
+        {
+          "output_cell_index_0based": 10,
+          "source_cell_indices_0based": [
+            20
+          ],
+          "purpose": "Export the refinement result"
+        }
+      ],
+      "removed_cell_indices_0based": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "removed_reason": "Plotting, diagnostic-only exports, alternate clustering/rendering, or redundant save/reload branches outside the stage input/output contract.",
+      "changes": [
+        "Removed unused HDBSCAN, marker plots, size-filtered diagnostic copies and BBKNN branches; retained the Leiden result consumed by final annotation.",
+        "Output names now exactly match the combination-stage input names."
+      ],
+      "inputs": "slice count matrices, gene whitelist and idx_Other_from_step2.csv",
+      "outputs": "Leiden AnnData and cluster table",
+      "output_sha256": "95faf2a171bca7adeef9b6c2e7d0183d76b769ae03179d96bf4939c67b36a8c6",
+      "output_code_cells": 10,
+      "final_output_sha256": "95faf2a171bca7adeef9b6c2e7d0183d76b769ae03179d96bf4939c67b36a8c6"
+    },
+    {
+      "source": "3D/Cell_Annotation/05_combine_cell_annotations.ipynb",
+      "source_sha256": "04de31931c7e54ed87ba8ea7155aa6decdaaad814a8cd134e3789235a969a5d2",
+      "output": "3D/6_cell_annotation/04_combine_cell_annotations.ipynb",
+      "source_cell_indices_0based": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        10,
+        14,
+        15,
+        16,
+        18,
+        20,
+        39,
+        49
+      ],
+      "cell_mapping": [
+        {
+          "output_cell_index_0based": 1,
+          "source_cell_indices_0based": [
+            1
+          ],
+          "purpose": "Configure and check final annotation inputs"
+        },
+        {
+          "output_cell_index_0based": 2,
+          "source_cell_indices_0based": [
+            2,
+            3
+          ],
+          "purpose": "Load broad UMAP and initialize the cell table"
+        },
+        {
+          "output_cell_index_0based": 3,
+          "source_cell_indices_0based": [
+            4
+          ],
+          "purpose": "Assign broad HDBSCAN group names"
+        },
+        {
+          "output_cell_index_0based": 4,
+          "source_cell_indices_0based": [
+            6
+          ],
+          "purpose": "Join the externally supplied Step2A labels"
+        },
+        {
+          "output_cell_index_0based": 5,
+          "source_cell_indices_0based": [
+            8,
+            10
+          ],
+          "purpose": "Join Step2B and Step3 labels"
+        },
+        {
+          "output_cell_index_0based": 6,
+          "source_cell_indices_0based": [
+            14
+          ],
+          "purpose": "Apply curated annotation rules"
+        },
+        {
+          "output_cell_index_0based": 7,
+          "source_cell_indices_0based": [
+            15
+          ],
+          "purpose": "Load raw expression for marker validation"
+        },
+        {
+          "output_cell_index_0based": 8,
+          "source_cell_indices_0based": [
+            16
+          ],
+          "purpose": "Filter annotations using marker thresholds"
+        },
+        {
+          "output_cell_index_0based": 9,
+          "source_cell_indices_0based": [
+            18
+          ],
+          "purpose": "Apply the original rare-neuron annotation rules"
+        },
+        {
+          "output_cell_index_0based": 10,
+          "source_cell_indices_0based": [
+            20,
+            39,
+            49
+          ],
+          "purpose": "Export the final cell annotations"
+        }
+      ],
+      "removed_cell_indices_0based": [
+        5,
+        7,
+        9,
+        11,
+        12,
+        13,
+        17,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "removed_reason": "Plotting, diagnostic-only exports, alternate clustering/rendering, or redundant save/reload branches outside the stage input/output contract.",
+      "changes": [
+        "Removed repeated UMAPs, reports, expression figures, coordinate/vessel imports and spatial reconstruction.",
+        "Explicit Step2A input remains an external boundary; the disconnected Step2-C glial re-clustering notebook was omitted.",
+        "Initialized empty marker-filter dictionaries so a rules table with no threshold-filter rows does not reference undefined variables.",
+        "Simplified broad-group label merge and fixed duplicate-ID validation; valid assignments are unchanged."
+      ],
+      "inputs": "Step1/Step2B/Step3 results, external Step2A AnnData, annotation_rules.csv and raw counts",
+      "outputs": "cell_annotations.csv",
+      "output_sha256": "47cb55389909d0b47ee1d1dd30f3816255f2afe7fe9d1dcad5332ed76e6ad375",
+      "output_code_cells": 10,
+      "final_output_sha256": "47cb55389909d0b47ee1d1dd30f3816255f2afe7fe9d1dcad5332ed76e6ad375"
+    },
+    {
+      "source": "3D/Niche/01_global_neighborhood_clustering.ipynb",
+      "source_sha256": "e877c0b5746a2b15f53a1870441510130df5d786b36fa72c374dd3bdb0cfcadb",
+      "output": "3D/7_niche/01_global_neighborhood_clustering.ipynb",
+      "source_cell_indices_0based": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        11,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "cell_mapping": [
+        {
+          "output_cell_index_0based": 1,
+          "source_cell_indices_0based": [
+            1
+          ],
+          "purpose": "Configure global neighborhood inputs and outputs"
+        },
+        {
+          "output_cell_index_0based": 2,
+          "source_cell_indices_0based": [
+            2
+          ],
+          "purpose": "Read annotated cells in a common coordinate frame"
+        },
+        {
+          "output_cell_index_0based": 3,
+          "source_cell_indices_0based": [
+            3
+          ],
+          "purpose": "Count spatial neighbors within each slice"
+        },
+        {
+          "output_cell_index_0based": 4,
+          "source_cell_indices_0based": [
+            4
+          ],
+          "purpose": "Remove unspecified-cell neighborhood features"
+        },
+        {
+          "output_cell_index_0based": 5,
+          "source_cell_indices_0based": [
+            9
+          ],
+          "purpose": "Write slice neighborhood matrices"
+        },
+        {
+          "output_cell_index_0based": 6,
+          "source_cell_indices_0based": [
+            11
+          ],
+          "purpose": "Load the selected neighborhood features"
+        },
+        {
+          "output_cell_index_0based": 7,
+          "source_cell_indices_0based": [
+            15
+          ],
+          "purpose": "Create neighborhood AnnData"
+        },
+        {
+          "output_cell_index_0based": 8,
+          "source_cell_indices_0based": [
+            16
+          ],
+          "purpose": "Define fixed QC and normalization functions"
+        },
+        {
+          "output_cell_index_0based": 9,
+          "source_cell_indices_0based": [
+            17
+          ],
+          "purpose": "Filter cells by neighborhood counts"
+        },
+        {
+          "output_cell_index_0based": 10,
+          "source_cell_indices_0based": [
+            18
+          ],
+          "purpose": "Normalize neighborhood composition and calculate PCA"
+        },
+        {
+          "output_cell_index_0based": 11,
+          "source_cell_indices_0based": [
+            19,
+            20
+          ],
+          "purpose": "Calculate global UMAP and Leiden clusters"
+        },
+        {
+          "output_cell_index_0based": 12,
+          "source_cell_indices_0based": [
+            20
+          ],
+          "purpose": "Export global clusters"
+        }
+      ],
+      "removed_cell_indices_0based": [
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        13,
+        14,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "removed_reason": "Plotting, diagnostic-only exports, alternate clustering/rendering, or redundant save/reload branches outside the stage input/output contract.",
+      "changes": [
+        "Removed vessel associations, enrichment/heatmap alternatives, UMAP panels and rendering.",
+        "Unified cache names and per-slice producer/consumer directory; kept radius86 and source count/normalization/filter/clustering rules.",
+        "Feature whitelist is an explicitly named input with original Gene column; empty matches fail clearly.",
+        "Only per-slice matrices written in the current run are reloaded, preventing stale cache rows from absent slices."
+      ],
+      "inputs": "cells_with_coordinates.csv and neighborhood_features.csv",
+      "outputs": "global_clusters.h5ad, neighborhood counts and global labels",
+      "output_sha256": "5a8d2a8a98965f206982c87c0abe46074cfc33d014725bfe8d6ec2df079383c8",
+      "output_code_cells": 12,
+      "final_output_sha256": "5a8d2a8a98965f206982c87c0abe46074cfc33d014725bfe8d6ec2df079383c8"
+    },
+    {
+      "source": "3D/Niche/02_map_clusters_to_modules.ipynb",
+      "source_sha256": "8368c325c71233f9fa6e528af3cbfc2a620cf8c03fd5a8de6a7f17d6f8b79100",
+      "output": "3D/7_niche/02_map_clusters_to_modules.ipynb",
+      "source_cell_indices_0based": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "cell_mapping": [
+        {
+          "output_cell_index_0based": 1,
+          "source_cell_indices_0based": [
+            1
+          ],
+          "purpose": "Configure module mapping inputs and outputs"
+        },
+        {
+          "output_cell_index_0based": 2,
+          "source_cell_indices_0based": [
+            2
+          ],
+          "purpose": "Read the global clustering result"
+        },
+        {
+          "output_cell_index_0based": 3,
+          "source_cell_indices_0based": [
+            3
+          ],
+          "purpose": "Apply the supplied cluster-to-module mapping"
+        },
+        {
+          "output_cell_index_0based": 4,
+          "source_cell_indices_0based": [
+            4
+          ],
+          "purpose": "Export module labels and the joined cell table"
+        }
+      ],
+      "removed_cell_indices_0based": [],
+      "removed_reason": "Plotting, diagnostic-only exports, alternate clustering/rendering, or redundant save/reload branches outside the stage input/output contract.",
+      "changes": [
+        "Removed module/Leiden/batch figure panels.",
+        "Connected global_clusters.h5ad to module mapping and explicitly joined Module onto cell IDs for downstream stages."
+      ],
+      "inputs": "global_clusters.h5ad and cells_with_coordinates.csv",
+      "outputs": "module_assignments_by_cell.csv, adata_with_modules.h5ad, cells_with_modules.csv",
+      "output_sha256": "96dbcee1f1fb1b95bad289abc972780ab8fe303c3041c4ca73967cbb79622ac3",
+      "output_code_cells": 4,
+      "final_output_sha256": "96dbcee1f1fb1b95bad289abc972780ab8fe303c3041c4ca73967cbb79622ac3"
+    },
+    {
+      "source": "3D/Niche/03_within_module_clustering.ipynb",
+      "source_sha256": "80ec3c9bc9b1b978eedd966c3ba7eb23843f9f857cd31d860241210bf3ecb51d",
+      "output": "3D/7_niche/03_within_module_clustering.ipynb",
+      "source_cell_indices_0based": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        11,
+        13,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "cell_mapping": [
+        {
+          "output_cell_index_0based": 1,
+          "source_cell_indices_0based": [
+            1
+          ],
+          "purpose": "Configure within-module inputs and outputs"
+        },
+        {
+          "output_cell_index_0based": 2,
+          "source_cell_indices_0based": [
+            2,
+            3
+          ],
+          "purpose": "Read module-labeled cells"
+        },
+        {
+          "output_cell_index_0based": 3,
+          "source_cell_indices_0based": [
+            5
+          ],
+          "purpose": "Count neighbors across the full slice"
+        },
+        {
+          "output_cell_index_0based": 4,
+          "source_cell_indices_0based": [
+            6
+          ],
+          "purpose": "Remove unspecified-cell neighborhood features"
+        },
+        {
+          "output_cell_index_0based": 5,
+          "source_cell_indices_0based": [
+            11
+          ],
+          "purpose": "Write slice neighborhood matrices"
+        },
+        {
+          "output_cell_index_0based": 6,
+          "source_cell_indices_0based": [
+            13
+          ],
+          "purpose": "Load selected neighborhood features"
+        },
+        {
+          "output_cell_index_0based": 7,
+          "source_cell_indices_0based": [
+            15
+          ],
+          "purpose": "Select query cells belonging to the configured module"
+        },
+        {
+          "output_cell_index_0based": 8,
+          "source_cell_indices_0based": [
+            17
+          ],
+          "purpose": "Create the within-module AnnData"
+        },
+        {
+          "output_cell_index_0based": 9,
+          "source_cell_indices_0based": [
+            18
+          ],
+          "purpose": "Define fixed QC and normalization functions"
+        },
+        {
+          "output_cell_index_0based": 10,
+          "source_cell_indices_0based": [
+            19
+          ],
+          "purpose": "Filter query cells by neighborhood counts"
+        },
+        {
+          "output_cell_index_0based": 11,
+          "source_cell_indices_0based": [
+            20
+          ],
+          "purpose": "Normalize neighborhood composition and calculate PCA"
+        },
+        {
+          "output_cell_index_0based": 12,
+          "source_cell_indices_0based": [
+            21,
+            22
+          ],
+          "purpose": "Calculate fine UMAP and Leiden clusters"
+        },
+        {
+          "output_cell_index_0based": 13,
+          "source_cell_indices_0based": [
+            22
+          ],
+          "purpose": "Export fine-clustering results"
+        }
+      ],
+      "removed_cell_indices_0based": [
+        4,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        16,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "removed_reason": "Plotting, diagnostic-only exports, alternate clustering/rendering, or redundant save/reload branches outside the stage input/output contract.",
+      "changes": [
+        "Removed vessel/region enrichment, plots and cached alternate matrices.",
+        "Preserved radius43; all live count-cache paths now refer to the count matrix generated in this run.",
+        "Module selection is explicit; neighbors are counted across the slice before restricting query cells to the module.",
+        "Only per-slice matrices written in the current run are reloaded, preventing stale cache rows from absent slices.",
+        "Query-cell selection is intersected with the configured slices; neighboring cells of other modules remain included in counts."
+      ],
+      "inputs": "cells_with_modules.csv, feature whitelist, configured MODULE_ID",
+      "outputs": "module_N/fine_clusters.h5ad and fine labels",
+      "output_sha256": "24b73b21243ac80254e3f37bdd4a329f6c82ad24d99f6e872e2113bbf60a9c39",
+      "output_code_cells": 13,
+      "final_output_sha256": "24b73b21243ac80254e3f37bdd4a329f6c82ad24d99f6e872e2113bbf60a9c39"
+    },
+    {
+      "source": "3D/Niche/04_annotate_module_niches.ipynb",
+      "source_sha256": "f280eeebb8a11c7728eaa6f056b369f29ecad8477d55c6fc2316e2ff3e8c26b1",
+      "output": "3D/7_niche/04_annotate_module_niches.ipynb",
+      "source_cell_indices_0based": [
+        1,
+        3,
+        5,
+        9,
+        15
+      ],
+      "cell_mapping": [
+        {
+          "output_cell_index_0based": 1,
+          "source_cell_indices_0based": [
+            1
+          ],
+          "purpose": "Configure the module and input paths"
+        },
+        {
+          "output_cell_index_0based": 2,
+          "source_cell_indices_0based": [
+            3
+          ],
+          "purpose": "Read fine clusters"
+        },
+        {
+          "output_cell_index_0based": 3,
+          "source_cell_indices_0based": [
+            5
+          ],
+          "purpose": "Apply the module-specific curated niche map"
+        },
+        {
+          "output_cell_index_0based": 4,
+          "source_cell_indices_0based": [
+            9,
+            15
+          ],
+          "purpose": "Join coordinates and export the module result"
+        }
+      ],
+      "removed_cell_indices_0based": [
+        2,
+        4,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "removed_reason": "Plotting, diagnostic-only exports, alternate clustering/rendering, or redundant save/reload branches outside the stage input/output contract.",
+      "changes": [
+        "Removed all spatial rendering, 3D masks and repeated plotting.",
+        "Kept the supplied Module15 mapping and sentinel rule; other modules require their own explicit mapping CSV rather than silently reusing Module15 labels."
+      ],
+      "inputs": "module_N/fine_clusters.h5ad, cells_with_modules.csv, module-specific map for modules other than15",
+      "outputs": "module_tables/Niche_Merge_Module_N.csv",
+      "output_sha256": "c4079bd365973297f1e03f9b48b49a6c762521f0c886ebb9a26268d650a9385c",
+      "output_code_cells": 4,
+      "final_output_sha256": "c4079bd365973297f1e03f9b48b49a6c762521f0c886ebb9a26268d650a9385c"
+    },
+    {
+      "source": "3D/Niche/05_combine_module_niches.ipynb",
+      "source_sha256": "e18ae4dd9c49f4b9b79ef5b3aebaa3c8c006557fcbb074aad24200fb16acf9ad",
+      "output": "3D/7_niche/05_combine_module_niches.ipynb",
+      "source_cell_indices_0based": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "cell_mapping": [
+        {
+          "output_cell_index_0based": 1,
+          "source_cell_indices_0based": [
+            1
+          ],
+          "purpose": "Configure final niche combination paths"
+        },
+        {
+          "output_cell_index_0based": 2,
+          "source_cell_indices_0based": [
+            2,
+            3
+          ],
+          "purpose": "Check that all 15 module results are available"
+        },
+        {
+          "output_cell_index_0based": 3,
+          "source_cell_indices_0based": [
+            4
+          ],
+          "purpose": "Concatenate module results and check unique cell IDs"
+        },
+        {
+          "output_cell_index_0based": 4,
+          "source_cell_indices_0based": [
+            5
+          ],
+          "purpose": "Join fine labels to the complete cell table"
+        },
+        {
+          "output_cell_index_0based": 5,
+          "source_cell_indices_0based": [
+            6
+          ],
+          "purpose": "Construct the final MODULE_NICHE identifiers"
+        },
+        {
+          "output_cell_index_0based": 6,
+          "source_cell_indices_0based": [
+            7
+          ],
+          "purpose": "Export the final annotated cell table"
+        }
+      ],
+      "removed_cell_indices_0based": [],
+      "removed_reason": "Plotting, diagnostic-only exports, alternate clustering/rendering, or redundant save/reload branches outside the stage input/output contract.",
+      "changes": [
+        "Uses the same shared work directory as preceding stages.",
+        "Retained the original Module16 sentinel; added duplicate-ID and module-identity checks to avoid silent misalignment.",
+        "Reject module-table cell IDs absent from the global cell table; missing tables no longer have a redundant skip branch."
+      ],
+      "inputs": "cells_with_modules.csv and all 15 module tables",
+      "outputs": "cells_with_module_niche.csv",
+      "output_sha256": "20bb1a3623f2ec94b24b59c68b89ccac8d467000da7c35e93fc543215de0a379",
+      "output_code_cells": 6,
+      "final_output_sha256": "20bb1a3623f2ec94b24b59c68b89ccac8d467000da7c35e93fc543215de0a379"
+    }
+  ],
+  "removed_files": [
+    {
+      "source": "3D/Cell_Annotation/02_cell_typing_step2.ipynb",
+      "reason": "Isolated Step2-C glial reclustering is not consumed by final combination; it is not the missing Step2A.",
+      "source_sha256": "55eb0d07bd0d096e7c5d36f00342caf2cd59455aabba3aa5b6cfd17e6ae5dc5e"
+    },
+    {
+      "source": "3D/Cell_Annotation/variants/cell_typing_step1_dotplot.ipynb",
+      "reason": "Alternative/example/figure-only notebook outside the main input/output workflow.",
+      "source_sha256": "249419fc2f2c9ec398149fc7087e360e22703179c276b7d9d65296b0d40868b7"
+    },
+    {
+      "source": "3D/Cell_Annotation/examples/cell_typing_single_section.ipynb",
+      "reason": "Alternative/example/figure-only notebook outside the main input/output workflow.",
+      "source_sha256": "6bd03988d23a1254fa093986e042812346b971c8aa3edba3d2afe88b65f03ef7"
+    },
+    {
+      "source": "3D/Niche/06_render_global_niches.ipynb",
+      "reason": "Alternative/example/figure-only notebook outside the main input/output workflow.",
+      "source_sha256": "5a5d5f593c56268c597d396ff159f22f3a4f443250b4deb84114321be2bdf512"
+    },
+    {
+      "source": "3D/Niche/variants/global_neighborhood_clustering_0824.ipynb",
+      "reason": "Alternative/example/figure-only notebook outside the main input/output workflow.",
+      "source_sha256": "728f42a69edfd3c42bdb021fd65425718c72e193a95046dd023f1d0df8fc182d"
+    },
+    {
+      "source": "3D/Niche/variants/plot_niche_relationships.ipynb",
+      "reason": "Alternative/example/figure-only notebook outside the main input/output workflow.",
+      "source_sha256": "a31a9bb872c695c81d31c994067d825bca162dff93e091e9335c833072fe778a"
+    },
+    {
+      "source": "3D/Niche/variants/render_fine_niches.ipynb",
+      "reason": "Alternative/example/figure-only notebook outside the main input/output workflow.",
+      "source_sha256": "f45b49b827055362670892f43cdce024bdbbae2f0e2f8cf94eaabb4bcc92bea8"
+    }
+  ],
+  "changes": [
+    "Reduced the analysis folders from 16 notebooks to 9 main-workflow notebooks, removing figures, projections, alternative clustering, single-slice examples and the unconsumed Step2-C branch.",
+    "Unified count inputs with stage 5 at results/3D/slice_N/assignment/expression_matrix_cellpose.csv; stable NoN_ identifiers and batch schema are preserved.",
+    "Standardized annotation outputs under results/3D/cell_annotation and niche outputs under results/3D/niche, with paths configured in the first cell.",
+    "Exported the broad HDBSCAN AnnData after computing labels and made its four glial index tables explicit using the cluster IDs already required by the source combination stage.",
+    "Kept actual Step2A as a required external AnnData input rather than substituting the unrelated Step2-C result.",
+    "Unified neighborhood writers and readers under one per-stage cache name; readers only consume slice files created by the current run.",
+    "Retained executable radii 86 and 43 and all matched clustering/normalization calls; no unsupported conversion to 60/40 micrometers was made.",
+    "Used a configurable MODULE_ID with the supplied Module15 map; other modules require their own curated mapping tables. All 15 final module CSVs are required.",
+    "Added explicit module and broad-group index checks, simplified broad-label joining, and removed duplicated historical step headings.",
+    "No data or example files were added; all smoke-test fixtures existed only in an automatically removed temporary directory."
+  ],
+  "issues": [
+    "The actual Step2A result remains an explicit external input.",
+    "Niche radii86/43 retain source coordinate units; do not claim physical60/40um without calibration.",
+    "Module15 map is supplied; modules1-14 need their own curated maps or final module CSVs.",
+    "Zenodo final data may enter at stage6/7; raw/intermediate files are not bundled.",
+    "No end-to-end scientific execution performed."
+  ],
+  "io_contracts": [
+    {
+      "code": "3D/6_cell_annotation/01_broad_cell_groups.ipynb",
+      "inputs": "per-slice count matrices and gene whitelist",
+      "outputs": "Step1 AnnData and six cell-index CSV files"
+    },
+    {
+      "code": "3D/6_cell_annotation/02_refine_general_neurons.ipynb",
+      "inputs": "slice count matrices, gene whitelist and idx_40.csv",
+      "outputs": "Leiden AnnData and cluster table; idx_Other_from_step2.csv"
+    },
+    {
+      "code": "3D/6_cell_annotation/03_refine_remaining_cells.ipynb",
+      "inputs": "slice count matrices, gene whitelist and idx_Other_from_step2.csv",
+      "outputs": "Leiden AnnData and cluster table"
+    },
+    {
+      "code": "3D/6_cell_annotation/04_combine_cell_annotations.ipynb",
+      "inputs": "Step1/Step2B/Step3 results, external Step2A AnnData, annotation_rules.csv and raw counts",
+      "outputs": "cell_annotations.csv"
+    },
+    {
+      "code": "3D/7_niche/01_global_neighborhood_clustering.ipynb",
+      "inputs": "cells_with_coordinates.csv and neighborhood_features.csv",
+      "outputs": "global_clusters.h5ad, neighborhood counts and global labels"
+    },
+    {
+      "code": "3D/7_niche/02_map_clusters_to_modules.ipynb",
+      "inputs": "global_clusters.h5ad and cells_with_coordinates.csv",
+      "outputs": "module_assignments_by_cell.csv, adata_with_modules.h5ad, cells_with_modules.csv"
+    },
+    {
+      "code": "3D/7_niche/03_within_module_clustering.ipynb",
+      "inputs": "cells_with_modules.csv, feature whitelist, configured MODULE_ID",
+      "outputs": "module_N/fine_clusters.h5ad and fine labels"
+    },
+    {
+      "code": "3D/7_niche/04_annotate_module_niches.ipynb",
+      "inputs": "module_N/fine_clusters.h5ad, cells_with_modules.csv, module-specific map for modules other than15",
+      "outputs": "module_tables/Niche_Merge_Module_N.csv"
+    },
+    {
+      "code": "3D/7_niche/05_combine_module_niches.ipynb",
+      "inputs": "cells_with_modules.csv and all 15 module tables",
+      "outputs": "cells_with_module_niche.csv"
+    }
+  ],
+  "verification": {
+    "notebooks": 9,
+    "code_cells": 79,
+    "python_syntax": "passed",
+    "notebook_outputs": "cleared",
+    "step_numbering": "passed",
+    "undefined_global_names": "none found by static symbol-table scan",
+    "english_comments": "passed",
+    "terminology_and_paths": "no standalone section/sections, prism names, or machine-specific paths in executable source",
+    "scientific_call_ast_matches": 28,
+    "scientific_call_ast_differences": [],
+    "isolated_smoke_tests": {
+      "status": "passed",
+      "checks": [
+        "01_global_neighborhood_clustering.ipynb: brute-force neighbor expectations, exclusion of self/cross-slice neighbors, and stale-cache isolation passed",
+        "03_within_module_clustering.ipynb: brute-force neighbor expectations, exclusion of self/cross-slice neighbors, and stale-cache isolation passed",
+        "Broad annotation join: valid six-group assignment and duplicate-ID rejection passed",
+        "Final niche combination: fifteen-table merge, sentinel 16_999, missing-file and foreign-cell rejection passed",
+        "Fine annotation: supplied Module15 map and sentinel retained; external module maps reject unmatched clusters",
+        "Stage5-to-stage6 handoff: all four consumers load canonical assignment paths, preserve counts and create unique NoN_ cell IDs across two temporary slices."
+      ]
+    },
+    "scope": "Static validation and isolated temporary synthetic-table tests. No full scientific dataset, clustering result, or biological niche count was executed or validated.",
+    "equivalent_inlined_resolution_keywords": [
+      {
+        "notebook": "3D/7_niche/01_global_neighborhood_clustering.ipynb",
+        "source": "leiden_resolution = 0.2; resolution=leiden_resolution",
+        "current": "resolution=0.2"
+      },
+      {
+        "notebook": "3D/7_niche/03_within_module_clustering.ipynb",
+        "source": "leiden_resolution = 0.4; resolution=leiden_resolution",
+        "current": "resolution=0.4"
+      }
+    ],
+    "notes": "28 selected QC/normalization/clustering call ASTs match the previous version exactly; two Leiden resolution keywords inline their source constants (0.2 and 0.4). No claim of whole-notebook AST equivalence is made."
+  }
+}

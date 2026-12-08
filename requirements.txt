@@ -1,0 +1,3 @@
+# Default: downstream analysis, using versions observed in the author's local environment.
+-r requirements/analysis.txt
+jupyterlab>=4,<5

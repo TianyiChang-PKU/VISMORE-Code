@@ -1,0 +1,141 @@
+{
+  "status": "passed",
+  "python": "3.11.14",
+  "scope": "Notebook schema, Python syntax, top-level cell-name dependencies, cleared outputs, English step labels, portable paths, VISMORE naming and code-only packaging; no scientific execution. The name check does not prove branch or file dependencies.",
+  "counts": {
+    "notebooks": 27,
+    "python_files": 13,
+    "code_cells": 182
+  },
+  "errors": [],
+  "additional_checks": {
+    "markdown_links": "passed",
+    "previous_version_sha256": "98 previous-version files unchanged; all 62 previous code files accounted for.",
+    "assignment_functions": {
+      "checks": [
+        "2D single-nucleus eligibility, assignment, count totals, background/out-of-bounds and empty reads: passed",
+        "3D ZYX assignment, count totals, background/out-of-bounds and empty reads: passed"
+      ],
+      "scope": "Isolated source functions on temporary synthetic arrays; no scientific datasets or notebook execution."
+    },
+    "stage_checks": {
+      "2d": {
+        "notebooks": 5,
+        "code_cells": 46,
+        "python_files": 13,
+        "syntax": "Passed using Python 3.11 AST with IPython transformation.",
+        "notebook_state": "No saved outputs/execution counts; English step labels; no Chinese COMMENT tokens.",
+        "naming_and_paths": "No legacy project name in delivered source; no machine-specific absolute paths in notebooks; 2D tissue called section.",
+        "source_integrity": "All recorded previous-version source SHA-256 values unchanged.",
+        "top_level_notebook_flow": "No unresolved top-level names in 2D notebook sequence.",
+        "tiling_adapter_smoke": {
+          "tiling_cases": [
+            {
+              "shape": [
+                2,
+                65,
+                83
+              ],
+              "tiles": 1,
+              "min_coverage": 1,
+              "max_coverage": 1
+            },
+            {
+              "shape": [
+                2,
+                800,
+                800
+              ],
+              "tiles": 1,
+              "min_coverage": 1,
+              "max_coverage": 1
+            },
+            {
+              "shape": [
+                2,
+                1001,
+                1407
+              ],
+              "tiles": 6,
+              "min_coverage": 1,
+              "max_coverage": 4
+            }
+          ],
+          "mock_consumer_tiles": 6,
+          "checks": [
+            "CYX TIFF axes retained by tifffile and skimage",
+            "original dimensions and tile offsets in CSV",
+            "coverage and zero-padding",
+            "overlap reconstructs original exactly",
+            "batch input filenames and output masks",
+            "Cellpose call parameters preserved via stub"
+          ],
+          "real_cellpose_inference": false,
+          "version_guard": "Accepted mocked 3.1.1.1 and rejected mocked 4.0.8 before model construction"
+        },
+        "assignment_smoke": "Parent independently checked single-/multiple-nucleus labels and out-of-bounds RNA; fixed empty-RNA boolean dtype and parent will rerun.",
+        "scientific_execution": "No full pipeline, MATLAB preprocessing, real Cellpose inference or biological clustering executed."
+      },
+      "imaging": {
+        "notebooks": 13,
+        "code_cells": 57,
+        "syntax": "Every code cell AST-parsed on Python 3.11; outputs/execution counts empty.",
+        "top_level_flow": "Root symtable screening reports no undefined top-level names in these five stages.",
+        "targeted_smoke_checks": {
+          "status": "passed",
+          "checks": [
+            "Nine-channel tiling, identity-transform propagation and cropped reconstruction preserve every uint16 voxel.",
+            "Nine-channel crop metadata and paired CZYX tiles connect to the Cellpose mask stitcher; downsample occurs once (8→4 XY).",
+            "Retained Z and XY resampling functions preserve output shape/dtype in targeted checks.",
+            "DBSCAN trust stage handles zero input rows and an all-excluded-gene subset without losing output rows/schema."
+          ]
+        },
+        "source_numerics": "Existing numerical resampling/registration/model/graph settings retained; channel execution scope, path handoffs and explicitly listed robustness fixes changed.",
+        "scope": "No scientific-data run or GPU/model inference."
+      },
+      "analysis": {
+        "notebooks": 9,
+        "code_cells": 79,
+        "python_syntax": "passed",
+        "notebook_outputs": "cleared",
+        "step_numbering": "passed",
+        "undefined_global_names": "none found by static symbol-table scan",
+        "english_comments": "passed",
+        "terminology_and_paths": "no standalone section/sections, prism names, or machine-specific paths in executable source",
+        "scientific_call_ast_matches": 28,
+        "scientific_call_ast_differences": [],
+        "isolated_smoke_tests": {
+          "status": "passed",
+          "checks": [
+            "01_global_neighborhood_clustering.ipynb: brute-force neighbor expectations, exclusion of self/cross-slice neighbors, and stale-cache isolation passed",
+            "03_within_module_clustering.ipynb: brute-force neighbor expectations, exclusion of self/cross-slice neighbors, and stale-cache isolation passed",
+            "Broad annotation join: valid six-group assignment and duplicate-ID rejection passed",
+            "Final niche combination: fifteen-table merge, sentinel 16_999, missing-file and foreign-cell rejection passed",
+            "Fine annotation: supplied Module15 map and sentinel retained; external module maps reject unmatched clusters",
+            "Stage5-to-stage6 handoff: all four consumers load canonical assignment paths, preserve counts and create unique NoN_ cell IDs across two temporary slices."
+          ]
+        },
+        "scope": "Static validation and isolated temporary synthetic-table tests. No full scientific dataset, clustering result, or biological niche count was executed or validated.",
+        "equivalent_inlined_resolution_keywords": [
+          {
+            "notebook": "3D/7_niche/01_global_neighborhood_clustering.ipynb",
+            "source": "leiden_resolution = 0.2; resolution=leiden_resolution",
+            "current": "resolution=0.2"
+          },
+          {
+            "notebook": "3D/7_niche/03_within_module_clustering.ipynb",
+            "source": "leiden_resolution = 0.4; resolution=leiden_resolution",
+            "current": "resolution=0.4"
+          }
+        ],
+        "notes": "28 selected QC/normalization/clustering call ASTs match the previous version exactly; two Leiden resolution keywords inline their source constants (0.2 and 0.4). No claim of whole-notebook AST equivalence is made."
+      }
+    }
+  },
+  "limitations": [
+    "No complete experimental-data workflow execution.",
+    "No real Cellpose/GPU inference or fitted registration-accuracy validation.",
+    "No fresh installation verification.",
+    "Source scientific qualifications and external input boundaries remain documented."
+  ]
+}
